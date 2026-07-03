@@ -1,18 +1,14 @@
-import { ReactNode } from "react";
-
-interface SectionProps {
-  id?: string;
-  children: ReactNode;
-}
+import { HTMLAttributes } from "react";
 
 export default function Section({
-  id,
+  className = "",
   children,
-}: SectionProps) {
+  ...props
+}: HTMLAttributes<HTMLElement>) {
   return (
     <section
-      id={id}
-      className="py-20 mb-8  max-w-full flex items-center justify-center  z-0 overflow-hidden"
+      className={`py-20 mb-8 max-w-full flex items-center justify-center z-0 overflow-hidden ${className}`}
+      {...props}
     >
       {children}
     </section>

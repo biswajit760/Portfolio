@@ -4,24 +4,25 @@ import Image from "next/image";
 import React from "react";
 import { motion } from "framer-motion";
 import {
+  LayoutTemplate,
+  Server,
+  Database,
   Component,
   Layers,
   Braces,
   Palette,
   AppWindow,
   Box,
-  Server,
   Terminal,
   Network,
   Cpu,
   Lock,
-  Database,
   Cloud,
   HardDrive,
   Workflow,
   Globe,
-  LayoutTemplate
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import SectionHeading from "../shared/SectionHeading";
 
 // --- Domain-Specific Tech Stack ---
@@ -75,7 +76,20 @@ const TechCard = ({
 );
 
 // We extracted the column logic so we can attach a fixed header to each one individually
-const TechColumn = ({ title, icon: HeaderIcon, items, direction = "up", speed = 25 }) => {
+type SkillItem = {
+  name: string;
+  icon: string;
+};
+
+interface TechColumnProps {
+  title: string;
+  icon: LucideIcon;
+  items: SkillItem[];
+  direction?: "up" | "down";
+  speed?: number;
+}
+
+const TechColumn = ({ title, icon: HeaderIcon, items, direction = "up", speed = 25 }: TechColumnProps) => {
   const duplicatedItems = [...items, ...items, ...items];
 
   return (

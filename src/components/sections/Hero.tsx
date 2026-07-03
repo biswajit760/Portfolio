@@ -48,7 +48,7 @@ const Hero = () => {
       stagger: 0.08,
     }, "-=1.2")
     .to(".counter", {
-      innerText: (index, target) => target.getAttribute("data-target"),
+      innerText: (index: number, target: HTMLElement) => target.getAttribute("data-target") || "0",
       duration: 2,
       snap: { innerText: 1 },
       ease: "power3.out",

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, Variants } from "framer-motion";
 import { useRef } from "react";
 import Container from "../shared/Container";
 import Section from "../shared/Section";
@@ -54,7 +54,7 @@ const education = [
 ];
 
 // Strict Animation Variants
-const rowContainer = {
+const rowContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -62,27 +62,27 @@ const rowContainer = {
   }
 };
 
-const dotReveal = {
+const dotReveal: Variants = {
   hidden: { scale: 0, opacity: 0, backgroundColor: "#fff" },
   visible: { 
     scale: 1, 
     opacity: 1, 
     backgroundColor: "#18181b", // Zinc-900 fill when active
     transition: { 
-      type: "spring", // Changed from easeOut to spring for a natural "pop"
+      type: "spring" as const, // Changed from easeOut to spring for a natural "pop"
       stiffness: 300,
       damping: 20
     } 
   }
 };
 
-const contentReveal = {
+const contentReveal: Variants = {
   hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
   visible: { 
     opacity: 1, 
     y: 0, 
     filter: "blur(0px)",
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } 
+    transition: { duration: 0.8, ease: "easeInOut" as const } 
   }
 };
 
@@ -91,7 +91,7 @@ const tagReveal = {
   visible: { 
     opacity: 1, 
     scale: 1,
-    transition: { duration: 0.4, ease: "easeOut" } 
+    transition: { duration: 0.4, ease: "easeOut" as const } 
   }
 };
 

@@ -49,7 +49,7 @@ const Contact = () => {
           <div className="border-b border-zinc-200 px-10 py-16 lg:px-12">
             <a
               href="mailto:biswajitmahany7@gmail.com"
-              className="block font-[var(--font-instrument-serif)] text-[clamp(2rem,6vw,6rem)] leading-none tracking-tight"
+              className="block font-(--font-instrument-serif) text-[clamp(2rem,6vw,6rem)] leading-none tracking-tight"
             >
               biswajitmahany7@gmail.com
             </a>

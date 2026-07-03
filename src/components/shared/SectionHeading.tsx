@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -13,7 +13,7 @@ interface SectionHeadingProps {
 const SectionHeading = ({ eyebrow = "", title = "", align = "left", className = "mb-4" }: SectionHeadingProps) => {
   const alignmentClass = align === "center" ? "items-center text-center" : "items-start text-left";
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -24,22 +24,22 @@ const SectionHeading = ({ eyebrow = "", title = "", align = "left", className = 
     },
   };
 
-  const elementVariants = {
+  const elementVariants: Variants = {
     hidden: { opacity: 0, y: "0.4em", filter: "blur(6px)" },
     visible: {
       opacity: 1,
       y: "0em",
       filter: "blur(0px)",
-      transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.9, ease: "easeInOut" as const },
     },
   };
 
-  const eyebrowVariants = {
+  const eyebrowVariants: Variants = {
     hidden: { opacity: 0, y: 10 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
+      transition: { duration: 0.6, ease: "easeOut" as const },
     },
   };
 

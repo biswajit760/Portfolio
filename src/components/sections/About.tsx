@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Container from "../shared/Container";
 import Section from "../shared/Section";
 import { useMemo } from "react";
@@ -26,7 +26,7 @@ const RollingDigit = ({ target, direction, delay }: { target: string; direction:
         viewport={{ once: true, margin: "-50px" }}
         transition={{
           duration: 2.2,             
-          ease: [0.16, 1, 0.3, 1],   
+          ease: "easeInOut" as const,   
           delay: delay,
         }}
         className="flex flex-col"
@@ -73,7 +73,7 @@ const RollingDigit = ({ target, direction, delay }: { target: string; direction:
 }
 
 // --- Staggered Animation Variants for Text ---
-const fadeUpContainer = {
+const fadeUpContainer: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -84,12 +84,12 @@ const fadeUpContainer = {
   },
 };
 
-const fadeUpItem = {
+const fadeUpItem: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.8, ease: "easeInOut" as const },
   },
 };
 
@@ -172,7 +172,7 @@ const About = () => {
                       <OppositeCounter value={item.value} />
                     </div>
                     <div className="w-10 h-px bg-black my-3" />
-                    <p className="text-xs uppercase tracking-[0.1em] text-zinc-500">
+                    <p className="text-xs uppercase tracking-widest text-zinc-500">
                       {item.label}
                     </p>
                   </div>
@@ -185,7 +185,7 @@ const About = () => {
                   {/* Text with animated expanding underline */}
                   <span className="relative text-black text-lg font-medium tracking-tight overflow-hidden pb-1">
                     Download Resume
-                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-black origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
+                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-black origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
                   </span>
 
                   {/* Sleek dropping arrow container */}
@@ -201,7 +201,7 @@ const About = () => {
                     </svg>
                     {/* Replacement Arrow sliding in from the top */}
                     <svg
-                      className="absolute w-5 h-5 text-zinc-500 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] -translate-y-[150%] group-hover:translate-y-0"
+                      className="absolute w-5 h-5 text-zinc-500 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-[-150%] group-hover:translate-y-0"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"

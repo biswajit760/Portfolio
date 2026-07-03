@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { Trophy, Terminal, Code2, GitMerge, ArrowUpRight } from "lucide-react";
 import Container from "../shared/Container";
 import Section from "../shared/Section";
@@ -56,22 +56,22 @@ const containerVariants = {
   }
 };
 
-const rollingTextReveal = {
+const rollingTextReveal: Variants = {
   hidden: { y: "120%", rotate: 4, opacity: 0 },
   visible: { 
     y: "0%", 
     rotate: 0, 
     opacity: 1,
-    transition: { type: "spring", damping: 25, stiffness: 120, duration: 0.8 } 
+    transition: { type: "spring" as const, damping: 25, stiffness: 120, duration: 0.8 } 
   }
 };
 
-const fadeUpSpring = {
+const fadeUpSpring: Variants = {
   hidden: { opacity: 0, y: 40 },
   visible: { 
     opacity: 1, 
     y: 0, 
-    transition: { type: "spring", damping: 20, stiffness: 100 } 
+    transition: { type: "spring" as const, damping: 20, stiffness: 100 } 
   }
 };
 
@@ -96,7 +96,7 @@ const EditorialImpact = () => {
           <div className="overflow-hidden">
             <motion.h2 
               variants={rollingTextReveal} 
-              className="font-[var(--font-instrument-serif)] text-7xl leading-[0.85] tracking-tighter md:text-7xl"
+              className="font-(--font-instrument-serif) text-7xl leading-[0.85] tracking-tighter md:text-7xl"
             >
               THE RECORD.
             </motion.h2>
@@ -114,10 +114,10 @@ const EditorialImpact = () => {
           {stats.map((stat, i) => (
             <div 
               key={stat.label} 
-              className={`flex flex-col gap-3 p-8 md:p-10 ${i !== stats.length - 1 ? "border-zinc-900 max-md:[&:nth-child(odd)]:border-r md:border-r" : ""} ${i < 2 ? "max-md:border-b border-zinc-900" : ""}`}
+              className={`flex flex-col gap-3 p-8 md:p-10 ${i !== stats.length - 1 ? "border-zinc-900 max-md:odd:border-r md:border-r" : ""} ${i < 2 ? "max-md:border-b border-zinc-900" : ""}`}
             >
               <stat.icon size={24} strokeWidth={1.5} className="mb-2 text-zinc-900" />
-              <h3 className="font-[var(--font-instrument-serif)] text-3xl leading-none tracking-tight md:text-4xl text-zinc-900">
+              <h3 className="font-(--font-instrument-serif) text-3xl leading-none tracking-tight md:text-4xl text-zinc-900">
                 {stat.value}
               </h3>
               <p className="text-xs font-bold uppercase tracking-widest text-zinc-600">
@@ -129,7 +129,7 @@ const EditorialImpact = () => {
 
         {/* EDITORIAL GRID CARDS - Restored contrast */}
         <div className="overflow-hidden rounded-2xl border border-zinc-900 bg-zinc-900">
-          <div className="grid grid-cols-1 gap-[1px] md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-px md:grid-cols-2">
             {experiences.map((exp, index) => (
               <motion.div
                 key={exp.id}
@@ -152,7 +152,7 @@ const EditorialImpact = () => {
 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h3 className="mb-6 font-[var(--font-instrument-serif)] text-5xl leading-[1.1] tracking-tight text-zinc-900 md:text-6xl">
+                  <h3 className="mb-6 font-(--font-instrument-serif) text-5xl leading-[1.1] tracking-tight text-zinc-900 md:text-6xl">
                     {exp.company}
                   </h3>
                   <p className="max-w-xl text-lg font-light leading-relaxed text-zinc-600">
